@@ -329,6 +329,12 @@
   .preview pre { margin: 0; font: 15px/1.5 var(--body); white-space: pre-wrap; overflow-wrap: anywhere; min-height: 120px; }
   .preview .acts { display: flex; flex-wrap: wrap; gap: 10px; }
   .preview .status { font-size: 14px; color: var(--muted); min-height: 1.2em; }
+  .thanks { background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 4px; padding: 30px 32px; max-width: 640px; display: grid; gap: 10px; justify-items: start; }
+  .thanks[hidden] { display: none; }
+  .thanks:focus { outline: none; }
+  .thanks .thanks-h { font-family: var(--display); font-size: 24px; line-height: 1.3; color: var(--accent); }
+  .thanks .thanks-sub { color: var(--muted); font-size: 15px; }
+  .thanks .btn { margin-top: 8px; }
 
   /* Host + join */
   .hostgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
@@ -563,16 +569,6 @@
         <p class="cardmeta">Suggested by Danni</p>
       </article>
       <article class="card">
-        <img class="cover" src="covers/designing-your-life.jpg" alt="Cover of Designing Your Life" width="352" height="500" loading="lazy">
-        <div class="card-head">
-          <p class="title">Designing Your Life</p>
-          <span class="stamp">Suggested</span>
-        </div>
-        <p class="author">Bill Burnett and Dave Evans</p>
-        <p class="note">It's a book recommended at work, and I heard about it on the podcast 纵横四海 EP76. It sounds like an interesting book that combines theory with practical guidance.</p>
-        <p class="cardmeta">Suggested by Jane</p>
-      </article>
-      <article class="card">
         <img class="cover" src="covers/we-the-people.jpg" alt="Cover of We the People: A History of the U.S. Constitution" width="575" height="877" loading="lazy">
         <div class="card-head">
           <p class="title">We the People: A History of the U.S. Constitution</p>
@@ -650,6 +646,12 @@
         </div>
         <p class="status" id="status"></p>
       </div>
+    </div>
+    <div class="thanks" id="thanks" role="status" tabindex="-1" hidden>
+      <p class="thanks-h">Your message has been sent.</p>
+      <p id="thanks-msg">Thank you for your recommendation.</p>
+      <p class="thanks-sub">Danni will add it to the page. See you on Tuesday.</p>
+      <button type="button" class="btn quiet" id="again">Send another</button>
     </div>
   </div>
 </section>
@@ -806,9 +808,8 @@
     }).then(function (r) { return r.json(); }).then(function (res) {
       send.disabled = false;
       if (res && res.success) {
-        status.textContent = 'Sent to Danni. You can also copy the message and post it in the group.';
-        send.textContent = 'Sent';
-        setTimeout(function () { send.textContent = 'Send to Danni'; }, 3000);
+        status.textContent = '';
+        showThanks(kind.value === 'takeaway');
       } else {
         status.textContent = 'Sending failed. Copy the message and paste it in the WhatsApp group instead.';
       }
@@ -816,6 +817,29 @@
       send.disabled = false;
       status.textContent = 'Sending failed. Copy the message and paste it in the WhatsApp group instead.';
     });
+  });
+
+  var suggestBox = document.querySelector('#suggest .suggest');
+  var thanks = document.getElementById('thanks');
+  var thanksMsg = document.getElementById('thanks-msg');
+  function showThanks(isTakeaway) {
+    thanksMsg.textContent = isTakeaway ? 'Thank you for sharing your takeaway.' : 'Thank you for your recommendation.';
+    suggestBox.hidden = true;
+    suggestBox.style.display = 'none';
+    thanks.hidden = false;
+    thanks.focus({ preventScroll: true });
+    if (thanks.scrollIntoView) thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  document.getElementById('again').addEventListener('click', function () {
+    form.reset();
+    syncKind();
+    out.textContent = 'Fill in the form and the message appears here.';
+    copy.disabled = true;
+    status.textContent = '';
+    thanks.hidden = true;
+    suggestBox.hidden = false;
+    suggestBox.style.display = '';
+    title.focus();
   });
 
   copy.addEventListener('click', function () {
