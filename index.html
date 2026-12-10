@@ -658,7 +658,7 @@
     <div class="thanks" id="thanks" role="status" tabindex="-1" hidden>
       <p class="thanks-h">Your message has been sent.</p>
       <p id="thanks-msg">Thank you for your recommendation.</p>
-      <p class="thanks-sub">Danni will add it to the page. See you on Tuesday.</p>
+      <p class="thanks-sub">Looking forward to meeting you at 8 p.m. on Tuesday.</p>
       <button type="button" class="btn quiet" id="again">Send another</button>
     </div>
   </div>
@@ -792,7 +792,7 @@
     out.textContent = message;
     copy.disabled = false;
     if (document.getElementById('botcheck').checked) return;
-    if (ACCESS_KEY.indexOf('PASTE_') === 0 || !window.fetch) {
+    if (ACCESS_KEY.indexOf('PASTE_') === 0) {
       status.textContent = 'Copy the message and paste it in the WhatsApp group.';
       return;
     }
@@ -809,23 +809,67 @@
       name: name.value.trim(),
       message: message
     };
+    var isTakeaway = kind.value === 'takeaway';
+    function done() {
+      send.disabled = false;
+      status.textContent = '';
+      showThanks(isTakeaway);
+    }
+    function failed() {
+      send.disabled = false;
+      status.textContent = 'Sending failed. Please try again, or copy the message and paste it in the WhatsApp group.';
+    }
+    if (!window.fetch) { postViaFrame(payload, done, failed); return; }
     fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload)
     }).then(function (r) { return r.json(); }).then(function (res) {
-      send.disabled = false;
-      if (res && res.success) {
-        status.textContent = '';
-        showThanks(kind.value === 'takeaway');
-      } else {
-        status.textContent = 'Sending failed. Copy the message and paste it in the WhatsApp group instead.';
-      }
+      if (res && res.success) { done(); }
+      else { postViaFrame(payload, done, failed); }
     }).catch(function () {
-      send.disabled = false;
-      status.textContent = 'Sending failed. Copy the message and paste it in the WhatsApp group instead.';
+      // Some browsers, extensions and in-app viewers block this request. Try a plain form post instead.
+      postViaFrame(payload, done, failed);
     });
   });
+
+  // Backup route: a normal form post into a hidden frame. It is not subject to the
+  // cross-site rules that can block fetch, so it gets through where fetch cannot.
+  function postViaFrame(payload, onDone, onFail) {
+    try {
+      var frameName = 'w3f-' + Date.now();
+      var frame = document.createElement('iframe');
+      frame.name = frameName;
+      frame.title = 'Sending';
+      frame.style.display = 'none';
+      var f = document.createElement('form');
+      f.method = 'POST';
+      f.action = 'https://api.web3forms.com/submit';
+      f.target = frameName;
+      f.style.display = 'none';
+      Object.keys(payload).forEach(function (k) {
+        var input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = k;
+        input.value = payload[k];
+        f.appendChild(input);
+      });
+      document.body.appendChild(frame);
+      document.body.appendChild(f);
+      // Listen only after the frame is in the page: an empty frame fires its own load
+      // event as soon as it is added, before anything has been sent.
+      var settled = false;
+      var timer = setTimeout(function () { if (!settled) { settled = true; onFail(); } }, 15000);
+      frame.addEventListener('load', function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        onDone();
+        setTimeout(function () { frame.remove(); f.remove(); }, 1000);
+      });
+      f.submit();
+    } catch (err) { onFail(); }
+  }
 
   var suggestBox = document.querySelector('#suggest .suggest');
   var thanks = document.getElementById('thanks');
