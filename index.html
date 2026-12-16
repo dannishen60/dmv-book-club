@@ -248,6 +248,9 @@
   }
   .takeaways { grid-column: 1 / -1; margin-top: 10px; border-top: 1px dashed var(--rule); padding-top: 12px; display: grid; gap: 8px; font-size: 15px; }
   .takeaways .who { color: var(--muted); }
+  .stepps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px 18px; }
+  .stepps li { display: flex; align-items: baseline; gap: 10px; }
+  .stepps b { font-family: var(--display); font-size: 20px; color: var(--accent); min-width: 1em; }
   .linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--seal); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
   /* Painting bands */
@@ -382,6 +385,7 @@
     <div class="links">
       <a href="#now">Now reading</a>
       <a href="#read">Books we've read</a>
+      <a href="#danni-reads">Danni's reads</a>
       <a href="#next">Up next</a>
       <a href="#finance">Finance picks</a>
       <a href="#host">Host</a>
@@ -498,6 +502,46 @@
         <div class="takeaways">
           <p class="who">What the group took away</p>
           <p>Your notes go here. <button type="button" class="linkish" data-takeaway="Four Thousand Weeks">Share your takeaway</button> and Danni will add it to this card.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="danni-reads" aria-labelledby="danni-reads-h">
+  <div class="inner">
+    <h2 id="danni-reads-h">Books Danni read</h2>
+    <p class="lede">Books I read on my own alongside our club picks. They gave me some inspiration, so I'd like to recommend them to you.</p>
+    <div class="shelfgrid stack">
+      <article class="card">
+        <img class="cover" src="covers/lemonade-war.jpg" alt="Cover of The Lemonade War" width="347" height="500" loading="lazy">
+        <div class="card-head">
+          <p class="title">The Lemonade War</p>
+          <span class="stamp">Read in Nov 2026</span>
+        </div>
+        <p class="author">Jacqueline Davies</p>
+        <p class="note">A brother and sister have a fight, and they decide to settle it with a lemonade war.</p>
+        <p class="note">I read this one together with my two children, who are 11 and 8, and we had a very good discussion. I recommend it if you want a book to read and talk about with your kids.</p>
+      </article>
+      <article class="card">
+        <img class="cover" src="covers/contagious.jpg" alt="Cover of Contagious: Why Things Catch On" width="322" height="500" loading="lazy">
+        <div class="card-head">
+          <p class="title">Contagious: Why Things Catch On</p>
+          <span class="stamp">Recommended</span>
+        </div>
+        <p class="author">Jonah Berger</p>
+        <p class="note">I'm learning how to make short videos, so I read this book. It is based on research into why people share things, and I think the STEPPS rule is simple and helpful.</p>
+        <p class="note">I really recommend it if you are building your own social media channel.</p>
+        <div class="takeaways">
+          <p class="who">The STEPPS rule</p>
+          <ul class="stepps">
+            <li><b>S</b>Social currency</li>
+            <li><b>T</b>Triggers</li>
+            <li><b>E</b>Emotion</li>
+            <li><b>P</b>Public</li>
+            <li><b>P</b>Practical value</li>
+            <li><b>S</b>Stories</li>
+          </ul>
         </div>
       </article>
     </div>
