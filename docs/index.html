@@ -288,6 +288,7 @@
   .shelfgrid.stack { grid-template-columns: minmax(0, 1fr); max-width: 820px; gap: 18px; }
   .shelfgrid.stack .card { padding: 22px 24px; gap: 8px 26px; }
   .shelfgrid.stack .cover { width: 104px; }
+  .card.chosen { border: 2px solid var(--accent); }
   .shelfgrid.stack .card .note { max-width: 62ch; }
 
   .empty {
@@ -506,8 +507,18 @@
 <section id="next" aria-labelledby="next-h">
   <div class="inner">
     <h2 id="next-h">Up next</h2>
-    <p class="lede">The next book is decided together in the group. Anyone can put a title forward.</p>
+    <p class="lede">Our next book is <em>Tomorrow, and Tomorrow, and Tomorrow</em>, starting Tuesday, January 5, 2027. The other titles are suggestions for later, and anyone can add one.</p>
     <div class="shelfgrid stack">
+      <article class="card chosen" aria-label="Our next book">
+        <img class="cover" src="covers/tomorrow-x3.jpg" alt="Cover of Tomorrow, and Tomorrow, and Tomorrow" width="329" height="500" loading="lazy">
+        <div class="card-head">
+          <p class="title">Tomorrow, and Tomorrow, and Tomorrow</p>
+          <span class="stamp">Starting Jan 5, 2027</span>
+        </div>
+        <p class="author">Gabrielle Zevin</p>
+        <p class="note">Two friends make video games together over thirty years. A novel about friendship, creative work and the people who shape our lives.</p>
+        <p class="cardmeta">Our next book. We begin on Tuesday, January 5, 2027. Suggested by Danni.</p>
+      </article>
       <article class="card">
         <img class="cover" src="covers/remarkably-bright-creatures.jpg" alt="Cover of Remarkably Bright Creatures" width="331" height="500" loading="lazy">
         <div class="card-head">
@@ -546,16 +557,6 @@
         </div>
         <p class="author">Bonnie Garmus</p>
         <p class="note">In the 1960s, a brilliant chemist pushed out of her lab ends up hosting a TV cooking show and teaching chemistry to the nation's housewives. Funny, spirited and sharper than it looks.</p>
-        <p class="cardmeta">Suggested by Danni</p>
-      </article>
-      <article class="card">
-        <img class="cover" src="covers/tomorrow-x3.jpg" alt="Cover of Tomorrow, and Tomorrow, and Tomorrow" width="329" height="500" loading="lazy">
-        <div class="card-head">
-          <p class="title">Tomorrow, and Tomorrow, and Tomorrow</p>
-          <span class="stamp">Suggested</span>
-        </div>
-        <p class="author">Gabrielle Zevin</p>
-        <p class="note">Two friends make video games together over thirty years. A novel about friendship, creative work and the people who shape our lives.</p>
         <p class="cardmeta">Suggested by Danni</p>
       </article>
       <article class="card">
